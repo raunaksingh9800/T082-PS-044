@@ -1,0 +1,5 @@
+addon,pricing,value
+CHILD_SEAT,per_day,150.00
+EXTRA_DRIVER,per_day,250.00
+CDW,pct_of_duration,12.0
+UNLIMITED_KM,pct_of_duration,20.0

@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+output/
+Capstone_Sample_Data_Packs_Atria/
+.DS_Store

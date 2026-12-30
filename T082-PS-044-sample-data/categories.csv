@@ -1,0 +1,5 @@
+category,hourly_rate,daily_rate,weekly_rate,extra_km_rate,km_allowance_per_day,deposit
+HATCH,120.00,1800.00,10800.00,8.00,150,3000.00
+SEDAN,156.00,2340.00,14040.00,10.00,150,5000.00
+SUV,204.00,3060.00,18360.00,14.00,150,8000.00
+PREMIUM,300.00,4500.00,27000.00,20.00,150,15000.00

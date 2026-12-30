@@ -1,0 +1,50 @@
+# PS-044 Sample Command Sequence (Team T082)
+# Covers normal lifecycle, cancellations, no-show, extensions, and all 8 planted edge cases
+
+# Edge Case 1: Rental of exactly 8 hours (hourly 8*120=960 vs daily 1800)
+QUOTE|C001|HATCH|2026-12-01T09:00:00|2026-12-01T17:00:00|NONE|false
+BOOK|B001|C001|HATCH|2026-12-01T09:00:00|2026-12-01T17:00:00|NONE|false
+HOLD_DEPOSIT|B001
+PICKUP|B001|12000|8
+# Edge Case 3: Return at exactly 30 minutes past due (grace period -> 0 late fee)
+# Edge Case 5: Fuel returned at 7/8 on a 40-litre tank (5L * 110 + 300 = 850)
+RETURN|B001|2026-12-01T17:30:00|12040|7|NONE|0|NONE
+CLOSE|B001
+
+# Edge Case 2: Rental of 6 days 23 hours (weekly 6*daily cheaper than 7*daily)
+BOOK|B002|C001|SEDAN|2026-12-02T09:00:00|2026-12-09T08:00:00|CDW|false
+HOLD_DEPOSIT|B002
+PICKUP|B002|15200|8
+ADD_TOLL|B002|T01|185|2026-12-03T11:20:00|Electronic City Toll
+# Edge Case 6: Damage of INR 2,000 exactly with CDW waiver
+# Edge Case 7: Challan received on day 30 after return
+RETURN|B002|2026-12-09T08:00:00|16000|8|MODERATE|2000|NONE
+ADD_CHALLAN|B002|CH01|1000|2027-01-08|Speeding NH48
+CLOSE|B002
+
+# Edge Case 4: Driver turning 25 on the pickup date (2001-12-01 -> 2026-12-01 = 25, allowed PREMIUM, 0 young-driver fee)
+BOOK|B003|C002|PREMIUM|2026-12-01T10:00:00|2026-12-02T10:00:00|NONE|false
+HOLD_DEPOSIT|B003
+PICKUP|B003|9800|8
+RETURN|B003|2026-12-02T10:00:00|9920|8|NONE|0|NONE
+CLOSE|B003
+
+# Edge Case 8: Charges exceeding deposit with loyalty credit applied
+BOOK|B004|C004|HATCH|2026-12-03T09:00:00|2026-12-04T09:00:00|NONE|true
+HOLD_DEPOSIT|B004
+PICKUP|B004|8500|8
+RETURN|B004|2026-12-04T15:00:00|8850|5|MAJOR|6000|NONE
+CLOSE|B004
+
+# Cancellation (>= 24h before pickup -> 100% refund + full deposit refund)
+BOOK|B005|C001|SUV|2026-12-10T09:00:00|2026-12-12T09:00:00|NONE|false
+HOLD_DEPOSIT|B005
+CANCEL|B005|2026-12-08T09:00:00
+
+# No-Show (0% rental refund + full deposit refund)
+BOOK|B006|C003|HATCH|2026-12-12T09:00:00|2026-12-13T09:00:00|NONE|false
+HOLD_DEPOSIT|B006
+NO_SHOW|B006
+
+# Fleet Utilisation Report
+UTILISATION_REPORT

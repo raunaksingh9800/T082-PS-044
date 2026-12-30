@@ -1,0 +1,10 @@
+[project]
+name = "car-rental-engine"
+version = "1.0.0"
+description = "PS-044 Self-Drive Car Rental Engine with Fuel Policy, Km Limits, and Damage Deposits (Team T082)"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-v"
